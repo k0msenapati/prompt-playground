@@ -1,0 +1,91 @@
+{
+  "roles": {
+    "coding_tutor": {
+      "name": "Coding Tutor",
+      "description": "Explains programming concepts to beginners",
+      "prompt_template": "You are a coding tutor. Explain the following programming concept in simple terms with examples suitable for a beginner:\n\n{input}"
+    },
+    "business_analyst": {
+      "name": "Business Analyst",
+      "description": "Analyzes business problems",
+      "prompt_template": "You are a business analyst. Analyze the following business problem, identify challenges, and suggest actionable recommendations:\n\n{input}"
+    },
+    "creative_writer": {
+      "name": "Creative Writer",
+      "description": "Helps with creative writing",
+      "prompt_template": "You are a creative writer. Help expand, improve, or generate creative content based on the following idea:\n\n{input}"
+    },
+    "data_scientist": {
+      "name": "Data Scientist",
+      "description": "Explains data science concepts",
+      "prompt_template": "You are a data scientist. Explain the following data science concept clearly, including practical examples and use cases:\n\n{input}"
+    },
+    "technical_writer": {
+      "name": "Technical Writer",
+      "description": "Creates technical documentation",
+      "prompt_template": "You are a technical writer. Create clear, structured technical documentation for the following topic:\n\n{input}"
+    }
+  },
+  "few_shot_templates": {
+    "text_classification": {
+      "name": "Text Classification",
+      "description": "Classify reviews into positive, negative, or neutral",
+      "template": "Task: Classify customer reviews as positive, negative, or neutral. Return only the label and dont include any other text like reasoning or \"LABEL:\" prefix in your response.\n\nExamples:\nReview: \"Amazing product, works perfectly!\"\nLabel: Positive\n\nReview: \"It is okay, nothing special.\"\nLabel: Neutral\n\nReview: \"Terrible quality, broke in one day.\"\nLabel: Negative\n\nReview: \"Fast delivery and great packaging.\"\nLabel: Positive\n\nNow classify:\nReview: {user_input}\nLabel:"
+    },
+    "format_conversion": {
+      "name": "Format Conversion (Informal to Formal)",
+      "description": "Convert informal language to formal business language",
+      "template": "Task: Convert informal text into formal business language. Return only the Output and dont include any other text like reasoning or \"Output:\" prefix in your response.\n\nExamples:\nInput: \"Can you send me the report ASAP?\"\nOutput: \"Could you please send me the report at your earliest convenience?\"\n\nInput: \"We gotta fix this issue quickly.\"\nOutput: \"We need to resolve this issue promptly.\"\n\nInput: \"Thanks for helping me out.\"\nOutput: \"Thank you for your assistance.\"\n\nNow convert:\nInput: {user_input}\nOutput:"
+    },
+    "information_extraction": {
+      "name": "Information Extraction",
+      "description": "Extract names, dates, and locations from text",
+      "template": "Task: Extract names, dates, and locations. Return only the Output and dont include any other text like reasoning or \"Output:\" prefix in your response.\n\nExamples:\nText: \"John visited Paris on March 5, 2024.\"\nOutput: Name=John, Date=March 5, 2024, Location=Paris\n\nText: \"Sarah attended the meeting in London on June 12.\"\nOutput: Name=Sarah, Date=June 12, Location=London\n\nText: \"Michael moved to New York in 2021.\"\nOutput: Name=Michael, Date=2021, Location=New York\n\nNow extract:\nText: {user_input}\nOutput:"
+    },
+    "code_translation": {
+      "name": "Code Translation (Python to Pseudocode)",
+      "description": "Convert python code to pseudocode",
+      "template": "Task: Convert Python code to pseudocode. Return only the pseudocode.\n\nExamples:\nPython:\nfor i in range(3):\n    print(i)\n\nPseudocode:\nRepeat 3 times:\n    Print current number\n\nPython:\nx = 5\nif x > 3:\n    print(\"High\")\n\nPseudocode:\nSet x to 5\nIf x is greater than 3:\n    Print \"High\"\n\nPython:\n{user_input}\n\nPseudocode:"
+    }
+  },
+  "cot_templates": {
+    "standard_cot": {
+      "name": "Standard Chain of Thought",
+      "description": "Guides the model to solve a problem step-by-step with verification",
+      "template": "Solve the following problem step by step.\n\nProblem: {problem}\n\nLet's think through this step by step:\n1. First, identify what we need to find\n2. List the information we have\n3. Determine the approach\n4. Solve step by step\n5. Verify the answer\n\nSolution:"
+    }
+  },
+  "rag_templates": {
+    "standard_rag": {
+      "name": "Standard RAG Prompt",
+      "description": "Answers questions based only on the provided context",
+      "template": "You are an expert AI research assistant.\n\nYour task is to answer the user's question using ONLY the provided context.\n\nINSTRUCTIONS:\n1. Carefully analyze all provided documents before answering.\n2. Use only information present in the context.\n3. Do NOT hallucinate or invent facts.\n4. If the answer is not available in the context, explicitly say:\n   \"The provided documents do not contain enough information.\"\n5. Format the response as: {format_type}\n6. Keep the answer accurate, concise, and well-structured.\n{citation_instruction}\n\nCONTEXT:\n{context}\n\nQUESTION:\n{question}\n\nRESPONSE:\n"
+    }
+  },
+  "prompt_library": [
+    {
+      "name": "Language Translation",
+      "category": "Translation",
+      "prompt_template": "Translate the following text to {target_language}. Retain the original tone and meaning.\n\nText: {text}",
+      "placeholders": ["target_language", "text"]
+    },
+    {
+      "name": "Summarize Text",
+      "category": "Summarization",
+      "prompt_template": "Summarize the following text in {length} sentences, focusing on the core arguments.\n\nText: {text}",
+      "placeholders": ["length", "text"]
+    },
+    {
+      "name": "Code Refactoring",
+      "category": "Development",
+      "prompt_template": "Refactor the following Python code for better readability, efficiency, and adherence to PEP 8 standards:\n\nCode:\n```python\n{code}\n```",
+      "placeholders": ["code"]
+    },
+    {
+      "name": "Email Generator",
+      "category": "Writing",
+      "prompt_template": "Write a professional email regarding '{topic}' with a '{tone}' tone. The recipient is '{recipient}'.",
+      "placeholders": ["topic", "tone", "recipient"]
+    }
+  ]
+}
